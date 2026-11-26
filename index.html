@@ -254,19 +254,22 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
   transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .5s var(--ease); touch-action: pan-y;
 }
 .screen { position: relative; aspect-ratio: 390 / 844; border-radius: 37px; overflow: hidden; background: #120c05; }
-.screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: translateX(8%) scale(.98);
-  transition: opacity .55s var(--ease), transform .7s var(--ease); }
-.screen img.on { opacity: 1; transform: none; }
-.screen img.past { transform: translateX(-8%) scale(.98); }
-.hot { position: absolute; z-index: 4; min-height: 44px; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 14px; }
-.hot::before { content: ""; position: absolute; inset: -3px; border-radius: 16px; border: 2px solid #fff4cf; opacity: 0; animation: hint 1.8s var(--ease) infinite; }
-.hot:focus-visible { outline: 2px solid #fff4cf; outline-offset: 3px; }
-@keyframes hint { 0% { opacity: .9; transform: scale(.97); } 100% { opacity: 0; transform: scale(1.06); } }
+.screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: fade .6s var(--ease); }
+@keyframes fade { from { opacity: 0; transform: scale(1.03); } }
+.glare { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(115deg, transparent 38%, rgba(255, 244, 207, .16) 48%, transparent 58%) 0 0 / 300% 100% no-repeat; animation: glare 7s var(--ease) infinite; }
+@keyframes glare { 0%, 60% { background-position: 120% 0; } 100% { background-position: -40% 0; } }
+.glow { position: absolute; left: -50%; top: -8%; width: 200%; height: 116%; z-index: -1; filter: blur(64px) saturate(1.7) brightness(1.25); opacity: .85; border-radius: 50%; }
+.live-chip { position: absolute; top: -16px; left: 50%; translate: -50% 0; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; white-space: nowrap;
+  background: rgba(13, 9, 4, .82); border: 1px solid var(--g-edge); font: 500 var(--fs-xs)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--g-gold); backdrop-filter: blur(8px); }
+.live-chip i { width: 7px; height: 7px; border-radius: 50%; background: #fff4cf; box-shadow: 0 0 10px 2px rgba(243, 220, 154, .8); animation: blink 1.6s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+.foil { background-size: 220% 100%; animation: shine 9s ease-in-out infinite alternate; }
+@keyframes shine { to { background-position: 100% 0; } }
 .tap-tip { position: absolute; left: 50%; bottom: -60px; translate: -50% 0; min-height: 44px; padding: 0 16px; border: 1px solid var(--g-edge); border-radius: 999px; background: rgba(255, 240, 205, .05); cursor: pointer; font: 500 var(--fs-xs)/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--g-gold); white-space: nowrap; }
 @media (hover: hover) { .tap-tip:hover { color: #fff4cf; } }
 .burst { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
-.burst i { position: absolute; left: 50%; top: 42%; width: 7px; height: 7px; border-radius: 2px; background: var(--g-foil); opacity: 0; }
-.burst.go i { animation: burst 1.1s var(--ease) forwards; }
+.burst i { position: absolute; left: 50%; top: 46%; width: var(--s); height: calc(var(--s) * 1.6); border-radius: 2px; background: var(--g-foil); opacity: 0; box-shadow: 0 0 8px rgba(243, 220, 154, .7); }
+.burst.go i { animation: burst var(--d) cubic-bezier(.1, .8, .3, 1) var(--delay) forwards; }
 @keyframes burst { 0% { opacity: 1; transform: translate(-50%, -50%) rotate(0) scale(1); } 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)) scale(.4); } }
 
 .rail { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 6px; counter-reset: step; }
@@ -277,8 +280,6 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
 .step[aria-current="step"] { background: rgba(255, 240, 205, .06); border-color: var(--g-edge); }
 .step[aria-current="step"] .n { background: var(--g-foil); color: #2a1c08; border-color: transparent; }
 .step .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--g-gold); transform-origin: left; transform: scaleX(0); }
-.step[aria-current="step"] .bar.run { animation: fill var(--dwell) linear forwards; }
-@keyframes fill { to { transform: scaleX(1); } }
 @media (hover: hover) { .step:hover { color: var(--g-ink); border-color: var(--g-edge); } }
 
 .edges { margin-top: 112px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; align-items: center; }
@@ -405,12 +406,17 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
 
       <div class="stage">
         <div class="phone-wrap">
+          <canvas class="glow" id="glow" width="16" height="34" aria-hidden="true"></canvas>
           <div class="phone" id="phone">
             <div class="screen" id="screen">
-              <div class="burst" id="burst" aria-hidden="true"></div>
+              <video id="vid-on" muted playsinline preload="auto" poster="vid/sv-on-poster.jpg" aria-label="Screen recording of the bar survey: silk bandana, ten questions, a 3D silk envelope opening into the gift"><source src="vid/sv-on.mp4" type="video/mp4"></video>
+              <video id="vid-off" muted playsinline preload="none" poster="vid/sv-off-poster.jpg" aria-label="Screen recording of the store survey ending in a Grab voucher" hidden><source src="vid/sv-off.mp4" type="video/mp4"></video>
+              <i class="glare" aria-hidden="true"></i>
             </div>
+            <span class="live-chip"><i aria-hidden="true"></i>Real app · screen recording</span>
           </div>
-          <button class="tap-tip" id="tapTip" type="button">Tap the gold outline</button>
+          <div class="burst" id="burst" aria-hidden="true"></div>
+          <button class="tap-tip" id="playBtn" type="button">Pause</button>
         </div>
         <div class="stage-ctl">
           <div class="tabs" role="tablist" aria-label="Survey variant">
@@ -442,7 +448,7 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
           <div class="tile reveal"><b class="foil">2</b><span>Variants, one codebase: bar gift or e-voucher</span></div>
           <div class="tile reveal"><b class="foil">0</b><span>Accessibility errors across 19 audited states</span></div>
         </div>
-        <p class="tech">React · Zalo Mini App SDK · NestJS · MongoDB · Playwright · axe</p>
+        <p class="tech">React · three.js · Zalo Mini App SDK · NestJS · MongoDB · Playwright · axe</p>
       </div>
     </div>
   </section>
@@ -647,129 +653,129 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
 (function () {
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var canHover = window.matchMedia('(hover: hover)').matches;
-  var DWELL = 3400;
-  var full = [24, 717, 342, 56];
+  // Mốc lấy từ sv-on.json / sv-off.json do record.mjs ghi lúc quay.
   var flows = {
-    on: [
-      { img: 'sv-on-1-welcome', t: 'Scan at the table', d: 'Each bottle QR opens the survey once.', hot: [24, 770, 342, 56], alt: 'Survey welcome screen with a gold bandana', label: 'Start the survey' },
-      { img: 'sv-on-2-question', t: 'Tap to answer', d: 'One tap moves on to the next question.', hot: [24, 275, 342, 320], alt: 'Single-choice question with five answers', label: 'Pick an answer' },
-      { img: 'sv-on-3-multi', t: 'Pick a few', d: 'Multi-select counts what you chose.', hot: full, alt: 'Multi-choice question with two answers ticked', label: 'Continue' },
-      { img: 'sv-on-4-feedback', t: 'Say more, or skip', d: 'Leaving it blank still earns the gift.', hot: full, alt: 'Optional feedback box with consent ticked', label: 'Send and get the gift' },
-      { img: 'sv-on-5-ticket', t: 'Collect at the bar', d: 'Show the screen to staff for the gift.', hot: null, alt: 'Thank-you screen showing the bandana gift' }
-    ],
-    off: [
-      { img: 'sv-off-1-welcome', t: 'Scan in store', d: 'One QR per region of the country.', hot: [24, 770, 342, 56], alt: 'Store survey welcome screen with the bottle', label: 'Start the survey' },
-      { img: 'sv-off-1b-question', t: 'Tap to answer', d: 'Same ten questions, same rhythm.', hot: [24, 313, 342, 320], alt: 'Question about buying again', label: 'Pick an answer' },
-      { img: 'sv-off-1c-feedback', t: 'Say more, or skip', d: 'Leaving it blank still earns the voucher.', hot: full, alt: 'Optional feedback box before the voucher', label: 'Send and get the voucher' },
-      { img: 'sv-off-2-voucher', t: 'Claim a voucher', d: 'A Grab voucher, one tap to claim.', hot: null, alt: 'Thank-you screen with a Grab voucher' }
-    ]
+    on: { open: 27.06, marks: [0, 6.4, 17.36, 21.96, 25.18], steps: [
+      ['Scan at the table', 'Touch the silk bandana and it ripples.'],
+      ['Tap to answer', 'Each tap fills the bottle a little more.'],
+      ['Pick a few', 'Multi-select counts what you chose.'],
+      ['Say more, or skip', 'Leaving it blank still earns the gift.'],
+      ['Open the gift', 'A 3D silk envelope unfolds into the bandana.']
+    ] },
+    off: { open: 24.42, marks: [0, 4.34, 15.3, 19.89, 22.44], steps: [
+      ['Scan in store', 'One QR per region of the country.'],
+      ['Tap to answer', 'Same ten questions, same rhythm.'],
+      ['Pick a few', 'Multi-select counts what you chose.'],
+      ['Say more, or skip', 'Leaving it blank still earns the voucher.'],
+      ['Open the gift', 'The envelope slides out a Grab voucher.']
+    ] }
   };
 
   var section = document.getElementById('featured');
-  var screen = document.getElementById('screen');
   var phone = document.getElementById('phone');
   var rail = document.getElementById('rail');
-  var tip = document.getElementById('tapTip');
+  var btn = document.getElementById('playBtn');
   var live = document.getElementById('live');
   var burst = document.getElementById('burst');
+  var glow = document.getElementById('glow').getContext('2d');
   var tabs = [].slice.call(section.querySelectorAll('.tab'));
-  var state = { flow: 'on', i: 0, auto: !reduceMotion, visible: false };
-  var timer = null;
-  var imgs = {};
+  var vids = { on: document.getElementById('vid-on'), off: document.getElementById('vid-off') };
+  var state = { flow: 'on', i: -1, want: !reduceMotion, visible: false, lastT: 0, tick: 0 };
 
   var dust = section.querySelector('.dust');
   if (!reduceMotion) {
-    for (var k = 0; k < 28; k++) {
+    for (var k = 0; k < 36; k++) {
       var d = document.createElement('i');
       d.style.cssText = 'left:' + (Math.random() * 100) + '%;top:' + (30 + Math.random() * 70) + '%;--s:' + (2 + Math.random() * 3).toFixed(1) + 'px;--d:' + (6 + Math.random() * 7).toFixed(1) + 's;--delay:-' + (Math.random() * 10).toFixed(1) + 's';
       dust.appendChild(d);
     }
-    for (var b = 0; b < 22; b++) {
+    for (var b = 0; b < 44; b++) {
       var p = document.createElement('i');
-      var a = (b / 22) * Math.PI * 2;
-      var r = 90 + Math.random() * 90;
-      p.style.cssText = '--x:' + Math.round(Math.cos(a) * r) + 'px;--y:' + Math.round(Math.sin(a) * r) + 'px;--r:' + Math.round(Math.random() * 540) + 'deg';
+      var a = Math.random() * Math.PI * 2;
+      var r = 120 + Math.random() * 240;
+      p.style.cssText = '--x:' + Math.round(Math.cos(a) * r) + 'px;--y:' + Math.round(Math.sin(a) * r - 60) + 'px;--r:' + Math.round(Math.random() * 720) + 'deg;--s:' + (4 + Math.random() * 6).toFixed(1) + 'px;--d:' + (1 + Math.random() * .9).toFixed(2) + 's;--delay:' + (Math.random() * .25).toFixed(2) + 's';
       burst.appendChild(p);
     }
   }
-
-  Object.keys(flows).forEach(function (name) {
-    imgs[name] = flows[name].map(function (s, idx) {
-      var img = document.createElement('img');
-      img.src = 'img/' + s.img + '.jpg';
-      img.alt = s.alt;
-      img.width = 780; img.height = 1688;
-      img.decoding = 'async';
-      if (!(name === 'on' && idx === 0)) {
-        img.loading = 'lazy';
+  Object.keys(vids).forEach(function (name) {
+    vids[name].muted = true;
+    vids[name].addEventListener('ended', function () {
+      if (name === state.flow) {
+        setFlow(name === 'on' ? 'off' : 'on', true);
       }
-      screen.insertBefore(img, burst);
-      return img;
     });
   });
-  var hot = document.createElement('button');
-  hot.type = 'button';
-  hot.className = 'hot';
-  screen.appendChild(hot);
+
+  function video() {
+    return vids[state.flow];
+  }
 
   function buildRail() {
     rail.innerHTML = '';
     rail.parentNode.setAttribute('aria-labelledby', 'tab-' + state.flow);
-    flows[state.flow].forEach(function (s, idx) {
+    flows[state.flow].steps.forEach(function (s, idx) {
       var li = document.createElement('li');
       li.innerHTML = '<button class="step" type="button"><span class="n">' + (idx + 1) + '</span><b></b><span></span><i class="bar" aria-hidden="true"></i></button>';
-      var btn = li.firstChild;
-      btn.querySelector('b').textContent = s.t;
-      btn.querySelector('span:not(.n)').textContent = s.d;
-      btn.addEventListener('click', function () { stopAuto(); go(idx); });
+      var stepBtn = li.firstChild;
+      stepBtn.querySelector('b').textContent = s[0];
+      stepBtn.querySelector('span:not(.n)').textContent = s[1];
+      stepBtn.addEventListener('click', function () { seek(idx, true); });
       rail.appendChild(li);
     });
+    state.i = -1;
   }
 
-  function render(announce) {
-    var steps = flows[state.flow];
-    var s = steps[state.i];
-    Object.keys(imgs).forEach(function (name) {
-      imgs[name].forEach(function (img, idx) {
-        var active = name === state.flow;
-        img.classList.toggle('on', active && idx === state.i);
-        img.classList.toggle('past', active && idx < state.i);
-        img.setAttribute('aria-hidden', active && idx === state.i ? 'false' : 'true');
+  function stepAt(t) {
+    var m = flows[state.flow].marks;
+    var i = 0;
+    while (i + 1 < m.length && t >= m[i + 1]) {
+      i++;
+    }
+    return i;
+  }
+
+  function paint(announce) {
+    var v = video();
+    var f = flows[state.flow];
+    var t = v.currentTime || 0;
+    var i = stepAt(t);
+    var steps = rail.querySelectorAll('.step');
+    if (i !== state.i) {
+      state.i = i;
+      [].forEach.call(steps, function (s, idx) {
+        if (idx === i) {
+          s.setAttribute('aria-current', 'step');
+        } else {
+          s.removeAttribute('aria-current');
+        }
       });
-    });
-    [].slice.call(rail.querySelectorAll('.step')).forEach(function (btn, idx) {
-      if (idx === state.i) {
-        btn.setAttribute('aria-current', 'step');
-      } else {
-        btn.removeAttribute('aria-current');
+      if (window.innerWidth <= 960 && state.visible) {
+        var shift = steps[i].parentNode.getBoundingClientRect().left - rail.getBoundingClientRect().left - 20;
+        rail.scrollTo({ left: rail.scrollLeft + shift, behavior: reduceMotion ? 'auto' : 'smooth' });
       }
-      var bar = btn.querySelector('.bar');
-      bar.classList.remove('run');
-      if (idx === state.i && state.auto && state.visible) {
-        void bar.offsetWidth;
-        bar.style.setProperty('--dwell', (s.hot ? DWELL : DWELL + 1200) + 'ms');
-        bar.classList.add('run');
+      if (announce) {
+        live.textContent = 'Step ' + (i + 1) + ' of ' + f.steps.length + ': ' + f.steps[i][0];
       }
+    }
+    var end = f.marks[i + 1] || v.duration || t;
+    [].forEach.call(steps, function (s, idx) {
+      var k = idx !== i ? 0 : Math.min(1, (t - f.marks[i]) / Math.max(.1, end - f.marks[i]));
+      s.querySelector('.bar').style.transform = 'scaleX(' + k.toFixed(3) + ')';
     });
-    if (s.hot) {
-      hot.hidden = false;
-      hot.style.left = (s.hot[0] / 390 * 100) + '%';
-      hot.style.top = (s.hot[1] / 844 * 100) + '%';
-      hot.style.width = (s.hot[2] / 390 * 100) + '%';
-      hot.style.height = (s.hot[3] / 844 * 100) + '%';
-      hot.setAttribute('aria-label', s.label);
-      tip.textContent = 'Tap the gold outline';
-    } else {
-      hot.hidden = true;
-      tip.textContent = 'Replay ↺';
+    var pop = f.open + .6;
+    if (state.lastT < pop && t >= pop && t - state.lastT < 1) {
+      celebrate();
     }
-    var activeStep = rail.querySelectorAll('.step')[state.i];
-    if (activeStep && window.innerWidth <= 960 && state.visible) {
-      var shift = activeStep.parentNode.getBoundingClientRect().left - rail.getBoundingClientRect().left - 20;
-      rail.scrollTo({ left: rail.scrollLeft + shift, behavior: reduceMotion ? 'auto' : 'smooth' });
+    state.lastT = t;
+    if (state.tick++ % 3 === 0 && v.readyState >= 2) {
+      glow.drawImage(v, 0, 0, 16, 34);
     }
-    if (announce) {
-      live.textContent = 'Step ' + (state.i + 1) + ' of ' + steps.length + ': ' + s.t;
+  }
+
+  function loop() {
+    paint(false);
+    if (!video().paused) {
+      requestAnimationFrame(loop);
     }
   }
 
@@ -782,63 +788,81 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
     burst.classList.add('go');
   }
 
-  function go(idx, announce) {
-    var steps = flows[state.flow];
-    state.i = Math.max(0, Math.min(idx, steps.length - 1));
-    render(announce !== false);
-    if (!steps[state.i].hot) {
-      celebrate();
+  function sync() {
+    var v = video();
+    btn.textContent = !v.paused ? 'Pause' : v.ended ? 'Replay ↺' : 'Play';
+    if (state.want && state.visible) {
+      var p = v.play();
+      if (p && p.catch) {
+        p.catch(function () { state.want = false; sync(); });
+      }
+    } else {
+      v.pause();
     }
-    schedule();
   }
 
-  function setFlow(name, announce) {
+  function setFlow(name, play) {
+    vids[state.flow].pause();
     state.flow = name;
-    state.i = 0;
+    Object.keys(vids).forEach(function (n) { vids[n].hidden = n !== name; });
+    var v = video();
+    v.preload = 'auto';
+    if (v.readyState) {
+      v.currentTime = 0;
+    }
+    state.lastT = 0;
     tabs.forEach(function (t) {
       var on = t.dataset.flow === name;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.tabIndex = on ? 0 : -1;
     });
     buildRail();
-    go(0, announce);
+    paint(false);
+    state.want = play;
+    sync();
   }
 
-  function schedule() {
-    clearTimeout(timer);
-    if (!state.auto || !state.visible) {
-      return;
-    }
-    var last = state.i === flows[state.flow].length - 1;
-    timer = setTimeout(function () {
-      if (last) {
-        setFlow(state.flow === 'on' ? 'off' : 'on', false);
-      } else {
-        go(state.i + 1, false);
-      }
-    }, last ? DWELL + 1200 : DWELL);
+  function seek(i, announce) {
+    var f = flows[state.flow];
+    i = Math.max(0, Math.min(i, f.marks.length - 1));
+    video().currentTime = f.marks[i] + .05;
+    state.lastT = f.marks[i];
+    state.want = true;
+    paint(announce);
+    sync();
   }
 
-  function stopAuto() {
-    if (!state.auto) {
-      return;
-    }
-    state.auto = false;
-    clearTimeout(timer);
-    render(false);
-  }
-
-  hot.addEventListener('click', function () { stopAuto(); go(state.i + 1); });
-  tip.addEventListener('click', function () {
-    stopAuto();
-    if (!flows[state.flow][state.i].hot) {
-      go(0);
-    } else {
-      hot.focus();
+  Object.keys(vids).forEach(function (name) {
+    ['play', 'pause', 'seeked', 'loadeddata'].forEach(function (ev) {
+      vids[name].addEventListener(ev, function () {
+        if (name !== state.flow) {
+          return;
+        }
+        btn.textContent = !vids[name].paused ? 'Pause' : vids[name].ended ? 'Replay ↺' : 'Play';
+        if (ev === 'play') {
+          requestAnimationFrame(loop);
+        } else {
+          paint(false);
+        }
+      });
+    });
+  });
+  vids.on.addEventListener('timeupdate', function () {
+    if (state.flow === 'on' && vids.on.currentTime > 12) {
+      vids.off.preload = 'auto';
     }
   });
+
+  btn.addEventListener('click', function () {
+    var v = video();
+    state.want = v.paused;
+    if (v.ended) {
+      v.currentTime = 0;
+    }
+    sync();
+  });
   tabs.forEach(function (t, idx) {
-    t.addEventListener('click', function () { stopAuto(); setFlow(t.dataset.flow); });
+    t.addEventListener('click', function () { setFlow(t.dataset.flow, true); });
     t.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         var next = tabs[(idx + 1) % tabs.length];
@@ -857,8 +881,7 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
     var dx = e.clientX - startX;
     startX = null;
     if (Math.abs(dx) > 40) {
-      stopAuto();
-      go(state.i + (dx < 0 ? 1 : -1));
+      seek(state.i + (dx < 0 ? 1 : -1), true);
     }
   });
 
@@ -878,12 +901,13 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       state.visible = entries[0].isIntersecting;
-      render(false);
-      schedule();
+      sync();
     }, { threshold: .35 }).observe(phone);
+  } else {
+    state.visible = true;
   }
 
-  setFlow('on', false);
+  setFlow('on', state.want);
 })();
 </script>
 </body>
