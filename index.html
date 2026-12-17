@@ -389,10 +389,12 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
 .credit { color: inherit; display: inline-block; padding-block: 16px; }
 
 /* wedding card */
-.card-case { background: radial-gradient(60% 90% at 78% 50%, #0d3a2e, transparent 70%), #07130f; border-color: rgba(214, 170, 90, .3); grid-template-columns: 1fr 1fr; }
+.card-case .kicker { color: #f0d58c; }
+.card-case .ticks li::before { background: #f0d58c; }
+.card-case { background: radial-gradient(60% 90% at 78% 50%, #6e1424, transparent 70%), #2a070e; border-color: rgba(222, 184, 110, .35); grid-template-columns: 1fr 1fr; }
 .card-play { position: relative; display: block; width: min(100%, 300px); margin: 0 auto; padding: 8px; border: 0; border-radius: 42px; background: linear-gradient(150deg, #7a6136, #171208 35%, #0b0805 65%, #5d4a2a); cursor: pointer; box-shadow: 0 50px 80px -30px #000; }
 .card-play video { display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; border-radius: 34px; }
-.card-play span { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; padding: 10px 16px; border-radius: 99px; background: rgba(7, 19, 15, .86); color: #f0d58c; font: 500 var(--fs-xs)/1 var(--mono); white-space: nowrap; }
+.card-play span { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; padding: 10px 16px; border-radius: 99px; background: rgba(42, 7, 14, .88); color: #f0d58c; font: 500 var(--fs-xs)/1 var(--mono); white-space: nowrap; }
 
 @media (max-width: 960px) {
   .card-case { grid-template-columns: 1fr; }
@@ -670,16 +672,16 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
       </div>
       <article class="case card-case reveal">
         <div>
-          <p class="kicker">three.js · Solo</p>
-          <h3>A wedding invitation that opens like a music box.</h3>
+          <p class="kicker">Live · Solo</p>
+          <h3>A wedding invitation guests open on their phone.</h3>
           <ul class="ticks">
-            <li>Turn the key, the lid lifts, the card rises</li>
-            <li>RSVP and guest wishes built in</li>
-            <li>Another design is live for a real wedding</li>
+            <li>Tap to open, the monogram glows, the photo unveils</li>
+            <li>Schedule, directions, RSVP and guest wishes</li>
+            <li>Live for a real wedding</li>
           </ul>
-          <p class="tech">three.js · WebAudio · fallback without WebGL</p>
+          <p class="tech">HTML · three.js · WebAudio · Node RSVP API</p>
         </div>
-        <button class="card-play" type="button" aria-label="Play the music box opening"><video id="cardVid" muted playsinline preload="metadata" poster="vid/card-poster.jpg" src="vid/card.mp4"></video><span>Open the box</span></button>
+        <button class="card-play" type="button" aria-label="Play the invitation opening"><video id="cardVid" muted playsinline preload="metadata" poster="vid/card-poster.jpg" src="vid/card.mp4"></video><span>Watch it open</span></button>
       </article>
       <div class="side">
         <article class="case reveal">
@@ -924,7 +926,7 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
   var card = $('cardVid');
   var cardBtn = card.parentNode;
   var cardTip = cardBtn.querySelector('span');
-  card.addEventListener('ended', function () { cardTip.hidden = false; cardTip.textContent = 'Open it again'; });
+  card.addEventListener('ended', function () { cardTip.hidden = false; cardTip.textContent = 'Watch again'; });
   cardBtn.addEventListener('click', function () { card.currentTime = 0; card.play(); cardTip.hidden = true; });
 
   setPlaying(playing);
