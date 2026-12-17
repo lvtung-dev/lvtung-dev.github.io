@@ -7,7 +7,7 @@
 <meta name="description" content="Full-stack engineer and team lead building commerce, loyalty and integration systems for Vietnamese retail.">
 <meta property="og:title" content="Le Van Tung · Full-Stack Engineer">
 <meta property="og:description" content="I build the systems Vietnamese retail runs on.">
-<meta property="og:image" content="https://lvtung-dev.github.io/img/rd-ai-seen.jpg">
+<meta property="og:image" content="https://lvtung-dev.github.io/img/og.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lvtung-dev.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,6 +17,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/playfair-display-600-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/playfair-display-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/cormorant-garamond-600-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/cormorant-garamond-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Anton"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/anton-400-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Anton"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/anton-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/bricolage-grotesque-700-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/bricolage-grotesque-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 300; font-display: swap; src: url("fonts/manrope-300-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 300; font-display: swap; src: url("fonts/manrope-300-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Josefin Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/josefin-sans-400-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Josefin Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/josefin-sans-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Archivo Condensed"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/archivo-condensed-800-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Archivo Condensed"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/archivo-condensed-800-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 900; font-display: swap; src: url("fonts/fraunces-900-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 900; font-display: swap; src: url("fonts/fraunces-900-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Lexend"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/lexend-600-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Lexend"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/lexend-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Wix Madefor Display"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/wix-madefor-display-800-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Wix Madefor Display"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/wix-madefor-display-800-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/manrope-800-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/manrope-800-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
   color-scheme: dark;
   --bg: #12100e; --bg-2: #1a1613;
@@ -85,7 +107,6 @@ p { margin: 0; text-wrap: pretty; }
   mask-image: linear-gradient(to bottom, #000 40%, transparent);
   -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
 }
-.hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
 .hero h1 { font-size: var(--fs-h1); font-weight: 700; line-height: .98; margin-top: 18px; }
 .tagline { font-size: var(--fs-xl); font-weight: 500; line-height: 1.25; margin-top: 18px; max-width: 22ch; }
 .tagline em { font-style: normal; color: var(--amber); }
@@ -95,18 +116,6 @@ p { margin: 0; text-wrap: pretty; }
 .hero h1 { animation-delay: .08s; } .tagline { animation-delay: .16s; } .lead { animation-delay: .24s; } .cta { animation-delay: .32s; }
 @keyframes enter { from { opacity: 0; transform: translateY(14px); } }
 
-.map { width: 100%; height: auto; overflow: visible; animation: enter 1.2s .3s var(--ease) both; }
-.map .wire { fill: none; stroke: rgba(255, 210, 160, .28); stroke-width: 1.5; }
-.map .flow { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 3 14; stroke-linecap: round; animation: flow 1.6s linear infinite; }
-.map .flow.alt { stroke: var(--mint); animation-direction: reverse; animation-duration: 2.2s; }
-@keyframes flow { to { stroke-dashoffset: -34; } }
-.map .node { fill: #1f1a16; stroke: rgba(255, 210, 160, .35); }
-.map .core { fill: #2a1e16; stroke: var(--amber); stroke-width: 1.5; }
-.map .pulse { fill: none; stroke: var(--amber); transform-box: fill-box; transform-origin: center; animation: pulse 2.8s var(--ease) infinite; }
-@keyframes pulse { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(1.9); } }
-.map text { font-family: var(--mono); font-size: var(--fs-sm); fill: var(--text); text-anchor: middle; dominant-baseline: central; }
-.map text.sat { font-size: var(--fs-xs); fill: var(--muted); }
-.map text.core-t { font-weight: 600; fill: var(--amber-soft); }
 
 /* stats */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--line); }
@@ -188,9 +197,8 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
 @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
 
 @media (max-width: 960px) {
-  .hero-grid, .case, .side { grid-template-columns: 1fr; }
+  .case, .side { grid-template-columns: 1fr; }
   .hero { padding-top: 40px; }
-  .map { max-width: 520px; margin-inline: auto; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(3) { padding-left: 0; border-left: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -326,6 +334,90 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
   .fan figure:nth-child(3) img { transform: rotate(4deg) translateY(12px); }
   .fan figcaption { max-width: 12ch; text-wrap: balance; }
 }
+
+/* hero: wall of storefronts */
+.hero { min-height: min(860px, calc(100svh - 148px)); display: grid; align-items: center; overflow: hidden; margin-top: -65px; padding-top: 129px; }
+.hero-copy { position: relative; z-index: 1; max-width: 600px; }
+.wall { position: absolute; inset: 0 -6vw 0 44%; z-index: -1; perspective: 1500px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%), linear-gradient(transparent 5%, #000 17%, #000 78%, transparent); mask-image: linear-gradient(90deg, transparent, #000 26%), linear-gradient(transparent 5%, #000 17%, #000 78%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.wall-in { position: absolute; left: 50%; top: 50%; display: flex; gap: 18px; transform: translate(-50%, -50%) rotateX(26deg) rotateY(-14deg) rotateZ(12deg); }
+.wall-col { width: clamp(116px, 11.4vw, 172px); display: grid; align-content: start; animation: drift 70s linear infinite; }
+.wall-col:nth-child(even) { animation-direction: reverse; animation-duration: 84s; }
+@keyframes drift { from { transform: translateY(25%); } to { transform: translateY(-25%); } }
+.wall-col img { width: 100%; height: auto; aspect-ratio: 300 / 649; border-radius: 22px; margin-bottom: 18px; box-shadow: 0 0 0 1px rgba(255, 240, 225, .16), 0 40px 60px -30px #000;
+  animation: burst-in 1.5s var(--ease) calc(.1s + var(--o) * .045s) both; }
+@keyframes burst-in { from { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.08) rotate(-40deg); } 35% { opacity: 1; } }
+.wall.still .wall-col { animation-play-state: paused; }
+.wall-btn { position: absolute; right: max(20px, calc((100vw - 1120px) / 2)); bottom: 24px; z-index: 2; }
+.round { width: 48px; height: 48px; display: inline-grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; transition: background-color .25s, transform .25s var(--ease); }
+.round[hidden] { display: none; }
+.wall-btn.round { border-color: var(--line); background: rgba(18, 16, 14, .78); color: var(--text); }
+@media (hover: hover) { .round:hover { transform: scale(1.08); } }
+
+.top:not(.scrolled) { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* 01: twenty storefronts */
+.th { --on: #fff; position: relative; isolation: isolate; overflow: hidden; color: var(--on); padding-block: 88px 56px; transition: color .18s .36s; scroll-margin-top: 64px; }
+.th .paint { position: absolute; inset: 0; z-index: -1; }
+.th .kicker { color: inherit; }
+.th-grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 48px; align-items: center; }
+.th h2 { font-size: clamp(34px, 3.2vw, 46px); font-weight: 700; line-height: 1.05; margin-top: 16px; }
+.th-lead { margin-top: 18px; font-size: var(--fs-lg); line-height: 1.45; max-width: 34ch; }
+.th-now { margin-top: 36px; padding-top: 24px; border-top: 1px solid currentColor; min-height: 148px; }
+.th-shop { font-size: clamp(44px, 4.8vw, 68px); line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+.th-meta { margin-top: 4px; font-size: var(--fs-md); }
+.th-ctl { display: flex; align-items: center; gap: 10px; margin-top: 20px; }
+.th-count { margin-left: 8px; font: 500 var(--fs-sm)/1 var(--mono); }
+.th-phones { display: flex; justify-content: center; perspective: 1600px; padding-block: 12px 36px; touch-action: pan-y; }
+.tp { --w: clamp(168px, 15.8vw, 226px); position: relative; width: var(--w); flex: none; padding: calc(var(--w) * .024); border-radius: calc(var(--w) * .14); background: #0b0b0b;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), 0 50px 70px -30px rgba(0, 0, 0, .65); transition: transform .6s var(--ease); }
+.tp:nth-child(1) { transform: translate(12px, 34px) rotateY(14deg); }
+.tp:nth-child(2) { z-index: 2; transform: translateY(-4px) scale(1.06); }
+.tp:nth-child(3) { transform: translate(-12px, 34px) rotateY(-14deg); }
+@media (hover: hover) { .th-phones:hover .tp:nth-child(1) { transform: translate(0, 24px) rotateY(6deg); } .th-phones:hover .tp:nth-child(3) { transform: translate(0, 24px) rotateY(-6deg); } }
+.tp div { position: relative; aspect-ratio: 390 / 844; overflow: hidden; border-radius: calc(var(--w) * .118); background: #1a1613; }
+.tp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.th-rail { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
+.th-pick { display: block; width: 100%; padding: 0; border: 0; border-radius: 10px; background: none; cursor: pointer; transition: transform .35s var(--ease), box-shadow .35s; }
+.th-pick img { width: 100%; height: auto; aspect-ratio: 300 / 560; object-fit: cover; object-position: top; border-radius: 10px; box-shadow: 0 0 0 1px rgba(128, 128, 128, .45); }
+.th-pick[aria-pressed="true"] { transform: translateY(-10px); box-shadow: 0 0 0 3px var(--on); }
+.th :focus-visible { outline-color: var(--on); }
+@media (hover: hover) { .th-pick:hover { transform: translateY(-10px); } }
+.th-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 36px 0 0; padding: 24px 0 0; border-top: 1px solid currentColor; list-style: none; }
+.th-facts b { font: 600 var(--fs-xl)/1.2 var(--mono); letter-spacing: -.02em; margin-right: 10px; }
+.th-facts li { font-size: var(--fs-md); line-height: 1.4; }
+.credit { color: inherit; display: inline-block; padding-block: 16px; }
+
+/* wedding card */
+.card-case { background: radial-gradient(60% 90% at 78% 50%, #0d3a2e, transparent 70%), #07130f; border-color: rgba(214, 170, 90, .3); grid-template-columns: 1fr 1fr; }
+.card-play { position: relative; display: block; width: min(100%, 300px); margin: 0 auto; padding: 8px; border: 0; border-radius: 42px; background: linear-gradient(150deg, #7a6136, #171208 35%, #0b0805 65%, #5d4a2a); cursor: pointer; box-shadow: 0 50px 80px -30px #000; }
+.card-play video { display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; border-radius: 34px; }
+.card-play span { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; padding: 10px 16px; border-radius: 99px; background: rgba(7, 19, 15, .86); color: #f0d58c; font: 500 var(--fs-xs)/1 var(--mono); white-space: nowrap; }
+
+@media (max-width: 960px) {
+  .card-case { grid-template-columns: 1fr; }
+  .gallery.mixed { align-items: center; }
+  .gallery.mixed .shot { translate: none; }
+  .mail { font-size: clamp(18px, 5.6vw, 28px); word-break: normal; }
+  .hero { min-height: 0; padding-bottom: 0; }
+  .wall-btn { right: 20px; }
+  .wall { position: relative; inset: auto; height: 460px; margin-top: 28px; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 80%, transparent); -webkit-mask-composite: initial; mask-composite: initial; }
+  .wall-col { width: 124px; }
+  .wall-in { gap: 14px; }
+  .wall-col img { border-radius: 16px; margin-bottom: 14px; }
+  .th { padding-block: 64px 48px; }
+  .th-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .th-now { margin-top: 24px; padding-top: 18px; min-height: 0; }
+  .tp { --w: min(54vw, 250px); }
+  .th-phones .tp.tp { z-index: 1; transform: translate(calc((var(--r) - var(--k)) * 100% - var(--r) * 34%), 24px) scale(.84); filter: brightness(.72); }
+  .th-phones .tp.tp.front { z-index: 2; transform: translateX(calc(var(--k) * -100%)); filter: none; }
+  .lead .dot { display: none; }
+  .lead .city { display: block; }
+  .th-phones { padding-block: 0 24px; }
+  .th-rail { grid-template-columns: repeat(20, 56px); overflow-x: auto; margin-inline: -20px; padding: 14px 20px 8px; scrollbar-width: none; }
+  .th-rail::-webkit-scrollbar { display: none; }
+  .th-facts { grid-template-columns: 1fr; gap: 14px; margin-top: 24px; }
+}
 </style>
 </head>
 <body>
@@ -333,14 +425,18 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
   <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5m12 4.5v-3.4a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.2 5.6 2.5 5.6 2.5a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4.2 9c0 4.8 3 5.9 5.8 6.2a3 3 0 0 0-.8 2.3V21"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 </svg>
-<a class="skip" href="#featured">Skip to work</a>
+<a class="skip" href="#storefronts">Skip to work</a>
 
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top">LVT<b>.</b></a>
     <nav class="nav" aria-label="Sections">
-      <a href="#featured">Work</a>
+      <a href="#storefronts">Work</a>
       <a href="#after-hours">Projects</a>
       <a href="#contact">Contact</a>
       <a class="btn btn-ghost" href="Le-Van-Tung-CV.pdf" download>CV</a>
@@ -350,55 +446,67 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
 
 <main id="top">
   <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
+    <div class="wrap" style="width:100%">
+      <div class="hero-copy">
         <p class="kicker">Full-Stack Engineer · Team Lead</p>
         <h1>Le Van Tung</h1>
         <p class="tagline">I build the systems Vietnamese <em>retail</em> runs on.</p>
-        <p class="lead">Commerce, loyalty and integrations · Ho&nbsp;Chi&nbsp;Minh&nbsp;City</p>
+        <p class="lead">Commerce, loyalty and integrations<span class="dot"> · </span><span class="city">Ho&nbsp;Chi&nbsp;Minh&nbsp;City</span></p>
         <div class="cta">
           <a class="btn btn-primary" href="Le-Van-Tung-CV.pdf" download><svg class="i"><use href="#i-down"/></svg>Download CV</a>
-          <a class="btn btn-ghost" href="mailto:tuny113tungle@gmail.com"><svg class="i"><use href="#i-mail"/></svg>Email me</a>
+          <a class="btn btn-ghost" href="#storefronts">See the work</a>
         </div>
       </div>
-      <svg class="map" viewBox="0 0 520 440" role="img" aria-label="Four products around one platform: Commerce, Rewards, Trade and Connect">
-        <path class="wire" d="M260 220 L120 110"/><path class="wire" d="M260 220 L400 110"/>
-        <path class="wire" d="M260 220 L400 330"/><path class="wire" d="M260 220 L120 330"/>
-        <path class="wire" d="M120 110 L120 56"/><path class="wire" d="M400 110 L400 56"/>
-        <path class="wire" d="M400 330 L400 386"/><path class="wire" d="M120 330 L120 386"/>
-        <path class="flow" d="M120 56 L120 110 L260 220"/>
-        <path class="flow alt" d="M260 220 L400 110 L400 56"/>
-        <path class="flow" d="M400 386 L400 330 L260 220"/>
-        <path class="flow alt" d="M260 220 L120 330 L120 386"/>
-        <circle class="pulse" cx="260" cy="220" r="44"/>
-        <circle class="core" cx="260" cy="220" r="44"/>
-        <text class="core-t" x="260" y="220">MiniAI</text>
-        <rect class="node" x="55" y="88" width="130" height="44" rx="22"/><text x="120" y="110">Commerce</text>
-        <rect class="node" x="335" y="88" width="130" height="44" rx="22"/><text x="400" y="110">Rewards</text>
-        <rect class="node" x="335" y="308" width="130" height="44" rx="22"/><text x="400" y="330">Trade</text>
-        <rect class="node" x="55" y="308" width="130" height="44" rx="22"/><text x="120" y="330">Connect</text>
-        <text class="sat" x="120" y="40">Shopee · TikTok · Lazada</text>
-        <text class="sat" x="400" y="40">Zalo Mini App</text>
-        <text class="sat" x="400" y="402">Claude · Gemini</text>
-        <text class="sat" x="120" y="402">Sapo · GHN · SPX</text>
-      </svg>
     </div>
+    <div class="wall" id="wall" role="img" aria-label="Wall of twenty storefront designs from the MiniAI Commerce app"><div class="wall-in" id="wallIn"></div></div>
+    <button class="round wall-btn" id="wallBtn" type="button" aria-label="Pause background motion"><svg class="i"><use href="#i-pause"/></svg></button>
   </div>
 
   <div class="wrap">
     <div class="stats">
       <div class="stat"><b>4+</b><span>years shipping SaaS</span></div>
       <div class="stat"><b>2,700+</b><span>businesses on the platform</span></div>
-      <div class="stat"><b>4</b><span>products in parallel</span></div>
-      <div class="stat"><b>1,000</b><span>shelf photos AI-scored a round</span></div>
+      <div class="stat"><b>20</b><span>storefront themes, one codebase</span></div>
+      <div class="stat"><b>~1,000</b><span>shelf photos AI-scored a round</span></div>
     </div>
   </div>
+
+  <section id="storefronts" class="th" aria-labelledby="th-title">
+    <div class="paint" id="paint"></div>
+    <div class="wrap">
+      <div class="th-grid">
+        <div>
+          <p class="kicker">01 · Featured · MiniAI Commerce</p>
+          <h2 id="th-title">One codebase. <span class="nowrap">Twenty storefronts.</span></h2>
+          <p class="th-lead">Pick a theme. The whole shop changes with it, screen by screen.</p>
+          <div class="th-now" id="thNow">
+            <p class="th-shop" id="thShop" lang="vi"></p>
+            <p class="th-meta" id="thMeta"></p>
+            <div class="th-ctl">
+              <button class="round" type="button" id="thPrev" aria-label="Previous theme"><svg class="i"><use href="#i-prev"/></svg></button>
+              <button class="round" type="button" id="thPlay" aria-label="Pause slideshow"><svg class="i"><use href="#i-pause"/></svg></button>
+              <button class="round" type="button" id="thNext" aria-label="Next theme"><svg class="i"><use href="#i-next"/></svg></button>
+              <span class="th-count" id="thCount"></span>
+            </div>
+          </div>
+        </div>
+        <div class="th-phones" id="thPhones"><div class="tp"><div></div></div><div class="tp"><div></div></div><div class="tp"><div></div></div></div>
+      </div>
+      <ul class="th-rail" id="thRail" aria-label="Themes"></ul>
+      <p class="sr-only" id="thLive" aria-live="polite"></p>
+      <ul class="th-facts">
+        <li><b>8</b>industries, chosen from real shop data</li>
+        <li><b>20</b>themes: light, dark and bold</li>
+        <li><b>1</b>lint rule that blocks hard-coded colors</li>
+      </ul>
+    </div>
+  </section>
 
   <section id="featured" class="feat" aria-labelledby="feat-title">
     <div class="dust" aria-hidden="true"></div>
     <div class="wrap">
       <div class="feat-head reveal">
-        <p class="kicker">01 · Featured · MiniAI Rewards</p>
+        <p class="kicker">02 · Featured · MiniAI Rewards</p>
         <h2 id="feat-title" class="serif"><span class="foil"><span class="nowrap">Ten questions.</span> <span class="nowrap">One minute.</span><br><span class="nowrap">A gift at the bar.</span></span></h2>
         <p class="feat-lead">A Zalo Mini App survey for a whisky launch.</p>
         <p class="role">Full-Stack · Nov 2026</p>
@@ -462,12 +570,12 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
 
       <article class="case reveal">
         <div>
-          <p class="kicker">02 · MiniAI Trade</p>
+          <p class="kicker">03 · MiniAI Trade</p>
           <h3>From empty repo to a live event in a week.</h3>
           <p class="role">Founding Engineer · 2026</p>
           <ul class="ticks">
             <li>Check-in and tiered ordering for ~100 guests</li>
-            <li>AI scores shelf photos and shows what it saw</li>
+            <li>AI tells look-alike bottles apart and shows what it saw</li>
             <li>Tier discounts per category, priced on the server</li>
           </ul>
           <p class="tech">Next.js 15 · PostgreSQL · Prisma · Claude API</p>
@@ -481,7 +589,7 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
 
       <article class="case reveal">
         <div>
-          <p class="kicker">03 · MiniAI Rewards</p>
+          <p class="kicker">04 · MiniAI Rewards</p>
           <h3>Loyalty apps brands put their own name on.</h3>
           <p class="role">Full-Stack · 2025 – now</p>
           <ul class="ticks">
@@ -501,7 +609,7 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
 
       <article class="case reveal">
         <div>
-          <p class="kicker">04 · MiniAI Rewards</p>
+          <p class="kicker">05 · MiniAI Rewards</p>
           <h3>A scratch-off tag that proves a part is real.</h3>
           <p class="role">Full-Stack · 2026</p>
           <ul class="ticks">
@@ -520,7 +628,7 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
 
       <article class="case reveal">
         <div>
-          <p class="kicker">05 · MiniAI Connect</p>
+          <p class="kicker">06 · MiniAI Connect</p>
           <h3>Webhooks that never drop an order.</h3>
           <p class="role">Backend · 2025 – now</p>
           <p class="desc">POS, ERP and carrier sync behind one platform.</p>
@@ -534,10 +642,10 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
       </article>
       <article class="case reveal">
         <div>
-          <p class="kicker">06 · MiniAI Commerce</p>
+          <p class="kicker">07 · MiniAI Commerce</p>
           <h3>One back office for every sales channel.</h3>
           <p class="role">Team Lead · 2022 – now</p>
-          <p class="desc">Backend, admin and the shopper app on Zalo.</p>
+          <p class="desc">Orders, stock, returns and affiliate payouts, plus the shopper app on Zalo.</p>
           <p class="tech">Node.js · GraphQL · MongoDB · Kafka · Redis</p>
         </div>
         <div class="metrics">
@@ -560,6 +668,19 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
       <div class="sec-head">
         <h2>After hours</h2>
       </div>
+      <article class="case card-case reveal">
+        <div>
+          <p class="kicker">three.js · Solo</p>
+          <h3>A wedding invitation that opens like a music box.</h3>
+          <ul class="ticks">
+            <li>Turn the key, the lid lifts, the card rises</li>
+            <li>RSVP and guest wishes built in</li>
+            <li>Another design is live for a real wedding</li>
+          </ul>
+          <p class="tech">three.js · WebAudio · fallback without WebGL</p>
+        </div>
+        <button class="card-play" type="button" aria-label="Play the music box opening"><video id="cardVid" muted playsinline preload="metadata" poster="vid/card-poster.jpg" src="vid/card.mp4"></video><span>Open the box</span></button>
+      </article>
       <div class="side">
         <article class="case reveal">
           <div>
@@ -580,7 +701,7 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
             <h3>AI that works beside me</h3>
             <ul class="ai-list">
               <li><b>Meeting Copilot</b><span>Live transcript, English replies drafted</span></li>
-              <li><b>28 agent skills</b><span>Plan, ticket, PR and worklog on autopilot</span></li>
+              <li><b>36 agent skills</b><span>Plan, ticket, PR and worklog on autopilot</span></li>
             </ul>
           </div>
         </article>
@@ -601,13 +722,224 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
   </section>
 </main>
 
-<footer><div class="wrap">© 2026 Le Van Tung</div></footer>
+<footer><div class="wrap">© 2026 Le Van Tung · <a class="credit" href="photo-credits.html">Photo credits</a></div></footer>
 
 <dialog id="zoom" aria-label="Screenshot">
   <img alt="">
   <form method="dialog"><button class="btn btn-ghost" type="submit">Close</button></form>
 </dialog>
 
+<script>
+(function () {
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var themes = [
+    ['restaurant-light', 'Hiên Mộc', 'Restaurant', 'Light', '#8f2d1f', '#ffffff', '600 1em "Playfair Display"'],
+    ['packaged-food-bold', 'Cay Xè', 'Specialty food', 'Bold', '#25100a', '#ffd23f', '900 1em Fraunces'],
+    ['beauty-light', 'Sữa Gạo', 'Beauty', 'Light', '#a82c4c', '#ffffff', '300 1em Manrope'],
+    ['retail-dark', 'Nhà Khuya', 'Homeware', 'Dark', '#ffd23f', '#0a1128', '800 1em "Archivo Condensed"'],
+    ['fashion-light', 'Lụa Hạ', 'Fashion', 'Light', '#1f4d4a', '#ffffff', '600 1em "Cormorant Garamond"'],
+    ['health-dark', 'Vườn Thuốc', 'Pharmacy', 'Dark', '#4fe0a0', '#062015', '600 1em Lexend'],
+    ['services-light', 'Xưởng Ba Người', 'Services', 'Light', '#5a1d66', '#ffffff', '800 1em "Wix Madefor Display"'],
+    ['restaurant-bold', 'Bếp Mộc', 'Restaurant', 'Bold', '#e8603c', '#12100e', '400 1em Anton'],
+    ['retail-light', 'Kệ Nhỏ', 'Homeware', 'Light', '#1a3bd1', '#ffffff', '800 1em "Archivo Condensed"'],
+    ['beauty-dark', 'Nhung Đêm', 'Beauty', 'Dark', '#f2a3b3', '#2a0f18', '300 1em Manrope'],
+    ['booking-light', 'Lặng Spa', 'Spa booking', 'Light', '#22594c', '#ffffff', '400 1em "Josefin Sans"'],
+    ['packaged-food-dark', 'Bếp Sương', 'Specialty food', 'Dark', '#ffc93c', '#17301c', '900 1em Fraunces'],
+    ['fashion-bold', 'Phố Đỏ', 'Fashion', 'Bold', '#c8102e', '#ffffff', '700 1em "Bricolage Grotesque"'],
+    ['booking-dark', 'Khói Trầm', 'Spa booking', 'Dark', '#9fd0bd', '#0c1716', '400 1em "Josefin Sans"'],
+    ['health-light', 'Nhà thuốc An', 'Pharmacy', 'Light', '#00704a', '#ffffff', '600 1em Lexend'],
+    ['services-dark', 'Phòng Thu 9', 'Services', 'Dark', '#ffb98a', '#2a1230', '800 1em "Wix Madefor Display"'],
+    ['beauty-bold', 'Nụ Phấn', 'Beauty', 'Bold', '#b0002f', '#ffffff', '800 1em Manrope'],
+    ['restaurant-dark', 'Trà Mộc', 'Restaurant', 'Dark', '#c9a46a', '#15110e', '600 1em "Playfair Display"'],
+    ['packaged-food-light', 'Vườn Gùi', 'Specialty food', 'Light', '#1d6b35', '#ffffff', '900 1em Fraunces'],
+    ['fashion-dark', 'Nhà Nhung', 'Fashion', 'Dark', '#b9a07a', '#121413', '600 1em "Cormorant Garamond"']
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var src = function (i, n) { return 'img/th/' + themes[i][0] + '-' + n + '.webp'; };
+  var icon = function (btn, name, label) {
+    btn.querySelector('use').setAttribute('href', '#i-' + name);
+    btn.setAttribute('aria-label', label);
+  };
+
+  var wall = $('wall');
+  for (var c = 0; c < 6; c++) {
+    var col = document.createElement('div');
+    col.className = 'wall-col';
+    for (var r = 0; r < 8; r++) {
+      var im = new Image();
+      im.alt = '';
+      im.width = 300;
+      im.height = 649;
+      im.style.cssText = '--dx:' + (2.5 - c) * 200 + 'px;--dy:' + (3.5 - r) * 380 + 'px;--o:' + (Math.abs(2.5 - c) + Math.abs(3.5 - r)).toFixed(1) * 2;
+      im.src = src(((r % 4) * 5 + c) % 20, 's');
+      col.appendChild(im);
+    }
+    $('wallIn').appendChild(col);
+  }
+  $('wallBtn').addEventListener('click', function () {
+    var paused = wall.classList.toggle('still');
+    icon(this, paused ? 'play' : 'pause', paused ? 'Play background motion' : 'Pause background motion');
+  });
+  if (still) {
+    $('wallBtn').hidden = true;
+  }
+
+  var section = $('storefronts');
+  var rail = $('thRail');
+  var slots = [].slice.call(document.querySelectorAll('#thPhones .tp > div'));
+  var phones = slots.map(function (s) { return s.parentNode; });
+  var last = { Restaurant: 'table ticket', Services: 'enquiry', 'Spa booking': 'treatment list' };
+  var front = 1;
+  var now = -1, playing = !still, visible = false, timer = 0, turn = 0;
+
+  themes.forEach(function (t, i) {
+    var li = document.createElement('li');
+    li.innerHTML = '<button class="th-pick" type="button" aria-pressed="false"><img alt="" loading="lazy" width="300" height="649"></button>';
+    var b = li.firstChild;
+    b.setAttribute('aria-label', t[1] + ', ' + t[2] + ', ' + t[3]);
+    b.firstChild.src = src(i, 's');
+    b.addEventListener('click', function () { stop(); show(i, b); });
+    rail.appendChild(li);
+  });
+  var picks = [].slice.call(rail.querySelectorAll('.th-pick'));
+
+  function load(i) {
+    return Promise.all([1, 2, 3].map(function (n) {
+      var im = new Image();
+      im.alt = themes[i][1] + ', ' + ['home', 'product', last[themes[i][2]] || 'cart'][n - 1] + ' screen';
+      im.src = src(i, n);
+      return (im.decode ? im.decode().catch(function () {}) : Promise.resolve()).then(function () { return im; });
+    }));
+  }
+
+  function show(i, from) {
+    i = (i + themes.length) % themes.length;
+    if (i === now) {
+      return;
+    }
+    var mine = ++turn;
+    clearTimeout(timer);
+    load(i).then(function (imgs) {
+      if (mine !== turn) {
+        return;
+      }
+      var t = themes[i], first = now < 0;
+      now = i;
+      var box = section.getBoundingClientRect();
+      var o = (from || $('thPhones')).getBoundingClientRect();
+      var at = ' at ' + (o.left + o.width / 2 - box.left) + 'px ' + (o.top + o.height / 2 - box.top) + 'px)';
+      var paint = document.createElement('div');
+      paint.className = 'paint';
+      paint.style.background = t[4];
+      var olds = [].slice.call(section.querySelectorAll('.paint'));
+      olds[olds.length - 1].after(paint);
+      var drop = function () { olds.forEach(function (el) { el.remove(); }); };
+      section.style.setProperty('--on', t[5]);
+      if (still || first || !paint.animate) {
+        drop();
+      } else {
+        paint.animate([{ clipPath: 'circle(0px' + at }, { clipPath: 'circle(' + Math.hypot(box.width, box.height) + 'px' + at }], { duration: 1000, easing: 'cubic-bezier(.5, 0, .2, 1)' }).onfinish = drop;
+      }
+      slots.forEach(function (slot, n) {
+        var gone = [].slice.call(slot.children);
+        slot.appendChild(imgs[n]);
+        var clear = function () { gone.forEach(function (el) { el.remove(); }); };
+        if (still || first || !slot.animate) {
+          clear();
+          return;
+        }
+        imgs[n].animate([{ clipPath: 'inset(100% 0 0 0)', transform: 'translateY(12%) scale(1.12)' }, { clipPath: 'inset(0)', transform: 'none' }], { duration: 800, delay: n * 90, fill: 'backwards', easing: 'cubic-bezier(.2, .7, .2, 1)' }).onfinish = clear;
+      });
+      $('thShop').textContent = t[1];
+      $('thShop').style.cssText = 'font-family:' + t[6].split(' 1em ')[1] + ', sans-serif;font-weight:' + t[6].split(' ')[0];
+      fit();
+      if (!still && !first && $('thShop').animate) {
+        $('thShop').animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+      }
+      $('thMeta').textContent = t[2] + ' · ' + t[3];
+      $('thCount').textContent = (i + 1 < 10 ? '0' : '') + (i + 1) + ' / 20';
+      picks.forEach(function (p, k) { p.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      if (rail.scrollWidth > rail.clientWidth) {
+        rail.scrollTo({ left: picks[i].parentNode.offsetLeft - rail.clientWidth / 2 + 28, behavior: still ? 'auto' : 'smooth' });
+      }
+      if (!playing) {
+        $('thLive').textContent = t[1] + ', ' + t[2] + ', ' + t[3];
+      }
+      queue();
+    });
+  }
+
+  function fit() {
+    var el = $('thShop');
+    el.style.fontSize = '';
+    el.style.lineHeight = '';
+    el.style.lineHeight = getComputedStyle(el).lineHeight;
+    if (el.scrollWidth > el.clientWidth) {
+      el.style.fontSize = Math.floor(parseFloat(getComputedStyle(el).fontSize) * el.clientWidth / el.scrollWidth) + 'px';
+    }
+  }
+  if (document.fonts) {
+    document.fonts.addEventListener('loadingdone', fit);
+  }
+  window.addEventListener('resize', fit);
+
+  function queue() {
+    clearTimeout(timer);
+    if (playing && visible) {
+      load((now + 1) % themes.length);
+      timer = setTimeout(function () { show(now + 1); }, 3200);
+    }
+  }
+  function setPlaying(on) {
+    playing = on;
+    icon($('thPlay'), on ? 'pause' : 'play', on ? 'Pause slideshow' : 'Play slideshow');
+    queue();
+  }
+  function stop() { setPlaying(false); }
+
+  $('thPrev').addEventListener('click', function () { stop(); show(now - 1, this); });
+  $('thNext').addEventListener('click', function () { stop(); show(now + 1, this); });
+  $('thPlay').addEventListener('click', function () { setPlaying(!playing); });
+  function arrange(n) {
+    front = n;
+    phones.forEach(function (p, k) {
+      var r = (k - front + 3) % 3;
+      p.style.setProperty('--k', k - 1);
+      p.style.setProperty('--r', r === 2 ? -1 : r);
+      p.classList.toggle('front', r === 0);
+    });
+  }
+  arrange(1);
+  phones.forEach(function (p, k) { p.addEventListener('click', function () { arrange(k); }); });
+  var x0 = null;
+  $('thPhones').addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+  $('thPhones').addEventListener('pointerup', function (e) {
+    if (x0 !== null && Math.abs(e.clientX - x0) > 40) {
+      stop();
+      show(now + (e.clientX < x0 ? 1 : -1));
+    }
+    x0 = null;
+  });
+
+  var card = $('cardVid');
+  var cardBtn = card.parentNode;
+  var cardTip = cardBtn.querySelector('span');
+  card.addEventListener('ended', function () { cardTip.hidden = false; cardTip.textContent = 'Open it again'; });
+  cardBtn.addEventListener('click', function () { card.currentTime = 0; card.play(); cardTip.hidden = true; });
+
+  setPlaying(playing);
+  show(0);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; queue(); }, { threshold: .3 }).observe(section);
+    if (!still) {
+      var seen = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { seen.disconnect(); cardBtn.click(); }
+      }, { threshold: .7 });
+      seen.observe(card);
+    }
+  }
+})();
+</script>
 <script>
 (function () {
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
