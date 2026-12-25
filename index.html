@@ -392,9 +392,10 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
 .card-case .kicker { color: #f0d58c; }
 .card-case .ticks li::before { background: #f0d58c; }
 .card-case { background: radial-gradient(60% 90% at 78% 50%, #6e1424, transparent 70%), #2a070e; border-color: rgba(222, 184, 110, .35); grid-template-columns: 1fr 1fr; }
-.card-play { position: relative; display: block; width: min(100%, 300px); margin: 0 auto; padding: 8px; border: 0; border-radius: 42px; background: linear-gradient(150deg, #7a6136, #171208 35%, #0b0805 65%, #5d4a2a); cursor: pointer; box-shadow: 0 50px 80px -30px #000; }
-.card-play video { display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; border-radius: 34px; }
-.card-play span { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; padding: 10px 16px; border-radius: 99px; background: rgba(42, 7, 14, .88); color: #f0d58c; font: 500 var(--fs-xs)/1 var(--mono); white-space: nowrap; }
+.card-phone { width: 308.5px; margin: 0 auto; padding: 8px; border-radius: 42px; background: linear-gradient(150deg, #7a6136, #171208 35%, #0b0805 65%, #5d4a2a); box-shadow: 0 50px 80px -30px #000; }
+.card-screen { width: 292.5px; height: 633px; overflow: hidden; border-radius: 34px; background: #2a070e; }
+.card-screen iframe { display: block; width: 390px; height: 844px; border: 0; transform: scale(.75); transform-origin: 0 0; }
+.card-open { display: block; width: max-content; margin: 14px auto 0; color: #f0d58c; font: 500 var(--fs-xs)/1 var(--mono); }
 
 @media (max-width: 960px) {
   .card-case { grid-template-columns: 1fr; }
@@ -682,7 +683,7 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
           </ul>
           <p class="tech">HTML · three.js · WebAudio · Node RSVP API</p>
         </div>
-        <button class="card-play" type="button" aria-label="Play the invitation opening"><video id="cardVid" muted playsinline preload="metadata" poster="vid/card-poster.jpg" src="vid/card.mp4"></video><span>Watch it open</span></button>
+        <div><div class="card-phone"><div class="card-screen"><iframe src="/thiep-0101/" title="The live wedding invitation, tap to open" loading="lazy"></iframe></div></div><a class="card-open" href="https://lvtung-dev.github.io/thiep-0101/" target="_blank" rel="noopener">Tap the card to open &middot; full screen &#8599;</a></div>
       </article>
       <div class="side">
         <article class="case reveal">
@@ -924,22 +925,11 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
     x0 = null;
   });
 
-  var card = $('cardVid');
-  var cardBtn = card.parentNode;
-  var cardTip = cardBtn.querySelector('span');
-  card.addEventListener('ended', function () { cardTip.hidden = false; cardTip.textContent = 'Watch again'; });
-  cardBtn.addEventListener('click', function () { card.currentTime = 0; card.play(); cardTip.hidden = true; });
 
   setPlaying(playing);
   show(0);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { visible = en[0].isIntersecting; queue(); }, { threshold: .3 }).observe(section);
-    if (!still) {
-      var seen = new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) { seen.disconnect(); cardBtn.click(); }
-      }, { threshold: .7 });
-      seen.observe(card);
-    }
   }
 })();
 </script>
