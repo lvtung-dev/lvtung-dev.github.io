@@ -899,29 +899,44 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
     }
     var mine = ++turn;
     clearTimeout(timer);
+    var t = themes[i], first = now < 0;
+    now = i;
+    var box = section.getBoundingClientRect();
+    var o = (from || $('thPhones')).getBoundingClientRect();
+    var x = o.left + o.width / 2 - box.left, y = o.top + o.height / 2 - box.top;
+    if (still || first || !section.animate) {
+      section.style.background = t[4];
+    } else {
+      var far = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y));
+      var paint = document.createElement('div');
+      paint.className = 'paint';
+      paint.style.cssText = 'background:' + t[4] + ';width:' + 2 * far + 'px;height:' + 2 * far + 'px;left:' + (x - far) + 'px;top:' + (y - far) + 'px';
+      section.appendChild(paint);
+      paint.animate([{ transform: 'scale(0)' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.4, 0, .2, 1)' }).onfinish = function () {
+        section.style.background = t[4];
+        paint.remove();
+      };
+    }
+    section.style.setProperty('--on', t[5]);
+    $('thShop').textContent = t[1];
+    $('thShop').style.cssText = 'font-family:' + t[6].split(' 1em ')[1] + ', sans-serif;font-weight:' + t[6].split(' ')[0];
+    fit();
+    if (!still && !first && $('thShop').animate) {
+      $('thShop').animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+    }
+    $('thMeta').textContent = t[2] + ' · ' + t[3];
+    $('thCount').textContent = (i + 1 < 10 ? '0' : '') + (i + 1) + ' / 20';
+    picks.forEach(function (p, k) { p.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    if (rail.scrollWidth > rail.clientWidth) {
+      rail.scrollTo({ left: picks[i].parentNode.offsetLeft - rail.clientWidth / 2 + 28, behavior: still ? 'auto' : 'smooth' });
+    }
+    if (!playing) {
+      $('thLive').textContent = t[1] + ', ' + t[2] + ', ' + t[3];
+    }
     load(i).then(function (imgs) {
       if (mine !== turn) {
         return;
       }
-      var t = themes[i], first = now < 0;
-      now = i;
-      var box = section.getBoundingClientRect();
-      var o = (from || $('thPhones')).getBoundingClientRect();
-      var x = o.left + o.width / 2 - box.left, y = o.top + o.height / 2 - box.top;
-      if (still || first || !section.animate) {
-        section.style.background = t[4];
-      } else {
-        var far = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y));
-        var paint = document.createElement('div');
-        paint.className = 'paint';
-        paint.style.cssText = 'background:' + t[4] + ';width:' + 2 * far + 'px;height:' + 2 * far + 'px;left:' + (x - far) + 'px;top:' + (y - far) + 'px';
-        section.appendChild(paint);
-        paint.animate([{ transform: 'scale(0)' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.4, 0, .2, 1)' }).onfinish = function () {
-          section.style.background = t[4];
-          paint.remove();
-        };
-      }
-      section.style.setProperty('--on', t[5]);
       slots.forEach(function (slot, n) {
         var gone = [].slice.call(slot.children);
         slot.appendChild(imgs[n]);
@@ -932,21 +947,6 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
         }
         imgs[n].animate([{ transform: 'translateY(101%)' }, { transform: 'none' }], { duration: 700, delay: n * 80, fill: 'backwards', easing: 'cubic-bezier(.2, .7, .2, 1)' }).onfinish = clear;
       });
-      $('thShop').textContent = t[1];
-      $('thShop').style.cssText = 'font-family:' + t[6].split(' 1em ')[1] + ', sans-serif;font-weight:' + t[6].split(' ')[0];
-      fit();
-      if (!still && !first && $('thShop').animate) {
-        $('thShop').animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2, .7, .2, 1)' });
-      }
-      $('thMeta').textContent = t[2] + ' · ' + t[3];
-      $('thCount').textContent = (i + 1 < 10 ? '0' : '') + (i + 1) + ' / 20';
-      picks.forEach(function (p, k) { p.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-      if (rail.scrollWidth > rail.clientWidth) {
-        rail.scrollTo({ left: picks[i].parentNode.offsetLeft - rail.clientWidth / 2 + 28, behavior: still ? 'auto' : 'smooth' });
-      }
-      if (!playing) {
-        $('thLive').textContent = t[1] + ', ' + t[2] + ', ' + t[3];
-      }
       queue();
     });
   }
@@ -1366,16 +1366,16 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
       sync();
       return;
     }
+    img.src = 'i/hn/' + cards[i][0] + '-s.webp';
+    img.alt = cards[i][1] + ' invitation cover';
+    img.style.opacity = 1;
+    sync();
     var next = new Image();
     next.src = 'i/hn/' + cards[i][0] + '.webp';
     next.decode().catch(function () {}).then(function () {
-      if (now !== i) {
-        return;
+      if (now === i) {
+        img.src = next.src;
       }
-      img.src = next.src;
-      img.alt = cards[i][1] + ' invitation cover';
-      img.style.opacity = 1;
-      sync();
     });
   }
   var picks = cards.map(function (c, i) {
@@ -1391,6 +1391,12 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
   pick(0);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { visible = en[0].isIntersecting; sync(); }, { threshold: .3 }).observe($('hnScreen'));
+    new IntersectionObserver(function (en, io) {
+      if (en[0].isIntersecting) {
+        vid.preload = 'auto';
+        io.disconnect();
+      }
+    }, { rootMargin: '1200px 0px' }).observe($('hnScreen'));
   }
 })();
 </script>
