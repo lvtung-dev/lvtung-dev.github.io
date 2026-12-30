@@ -1393,7 +1393,10 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
     new IntersectionObserver(function (en) { visible = en[0].isIntersecting; sync(); }, { threshold: .3 }).observe($('hnScreen'));
     new IntersectionObserver(function (en, io) {
       if (en[0].isIntersecting) {
+        // WebKit ignores play() after preload changes from none unless load() is called.
         vid.preload = 'auto';
+        vid.load();
+        sync();
         io.disconnect();
       }
     }, { rootMargin: '1200px 0px' }).observe($('hnScreen'));
