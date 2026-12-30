@@ -390,7 +390,7 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
 .th-facts li { font-size: var(--fs-md); line-height: 1.4; }
 .credit { color: inherit; display: inline-block; padding-block: 16px; }
 
-/* 03: Hy Nguyet, wedding invitation startup */
+/* 02: Hy Nguyet, wedding invitation startup */
 .hn { --r-ink: #fff3dc; --r-sub: #f3cfae; --r-gold: #f5cf86; --r-deep: #5f0610; color: var(--r-ink); background: var(--r-deep); padding: 0 0 104px; scroll-margin-top: 64px; }
 .hn .serif { font-family: "Cormorant Garamond", "Times New Roman", serif; font-weight: 600; }
 .hn .kicker { color: var(--r-gold); }
@@ -551,11 +551,56 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
     </div>
   </section>
 
+  <section id="startup" class="hn" aria-labelledby="hn-title">
+    <div class="hn-scene">
+      <div class="wrap" style="width:100%">
+        <div class="hn-copy">
+          <p class="kicker">02 · My startup</p>
+          <h2 id="hn-title" class="serif" lang="vi">Hỷ Nguyệt</h2>
+          <p class="hn-lead">Wedding invitations that open like the ceremony itself.</p>
+          <p class="role">Founder · Dec 2026</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://hynguyet.vercel.app/" target="_blank" rel="noopener">Visit the shop</a>
+          </div>
+        </div>
+      </div>
+      <picture>
+        <source media="(max-width: 960px)" srcset="i/hn/scene-mb.webp" width="1290" height="2010">
+        <img src="i/hn/scene-m.webp" srcset="i/hn/scene-m.webp 1920w, i/hn/scene.webp 2880w" sizes="max(100vw, 1067px)" alt="A gold dragon and phoenix holding a red wedding invitation in front of a full moon" loading="lazy" decoding="async" width="2880" height="1620">
+      </picture>
+    </div>
+    <div class="wrap">
+      <div class="hn-try">
+        <div class="hn-phone"><div class="hn-screen" id="hnScreen">
+          <video id="hnVid" muted playsinline loop preload="none" poster="i/hn/theu-son.webp" aria-label="Screen recording: a dragon and phoenix form around the couple, then the invitation scrolls open"><source src="vid/hn-open.mp4" type="video/mp4"></video>
+          <img id="hnImg" alt="" style="opacity:0">
+        </div></div>
+        <div class="hn-side">
+          <div class="hn-head">
+            <h3 class="serif">One tap, and the invitation comes alive.</h3>
+            <p class="hn-note">Every guest gets a link with their own name, the schedule, directions and an RSVP form.<span id="hnRec"> Recorded from the real invitation.</span></p>
+          </div>
+          <div class="hn-choose">
+            <ul class="hn-row" id="hnRow" aria-label="Invitation designs"></ul>
+            <div class="hn-now"><b class="serif" id="hnName" aria-live="polite"></b><a class="btn btn-ghost" id="hnOpen" href="https://hynguyet.vercel.app/" target="_blank" rel="noopener">Open this one live</a></div>
+          </div>
+        </div>
+      </div>
+      <ul class="hn-facts">
+        <li><b class="serif">85</b><span>designs live, in 14 collections</span></li>
+        <li><b class="serif">80</b><span>of them grown from one approved base</span></li>
+        <li><b class="serif">0.9 s</b><span>from tap to pre-rendered card, down from <i class="nowrap">3 s</i> on throttled 4G</span></li>
+        <li><b class="serif">29 → 2</b><span>long frames after opening, across nine covers in WebKit</span></li>
+      </ul>
+      <p class="tech">three.js · WebGL shaders · esbuild · Playwright on Chromium and WebKit · Vercel</p>
+    </div>
+  </section>
+
   <section id="featured" class="feat" aria-labelledby="feat-title">
     <div class="dust" aria-hidden="true"></div>
     <div class="wrap">
       <div class="feat-head reveal">
-        <p class="kicker">02 · Featured · MiniAI Rewards</p>
+        <p class="kicker">03 · Featured · MiniAI Rewards</p>
         <h2 id="feat-title" class="serif"><span class="foil"><span class="nowrap">Ten questions.</span> <span class="nowrap">One minute.</span><br><span class="nowrap">A gift at the bar.</span></span></h2>
         <p class="feat-lead">A Zalo Mini App survey for a whisky launch.</p>
         <p class="role">Full-Stack · Nov 2026</p>
@@ -605,51 +650,6 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
         </div>
         <p class="tech">React · three.js · Zalo Mini App SDK · NestJS · MongoDB · Playwright · axe</p>
       </div>
-    </div>
-  </section>
-
-  <section id="startup" class="hn" aria-labelledby="hn-title">
-    <div class="hn-scene">
-      <div class="wrap" style="width:100%">
-        <div class="hn-copy">
-          <p class="kicker">03 · My startup</p>
-          <h2 id="hn-title" class="serif" lang="vi">Hỷ Nguyệt</h2>
-          <p class="hn-lead">Wedding invitations that open like the ceremony itself.</p>
-          <p class="role">Founder · Dec 2026</p>
-          <div class="cta">
-            <a class="btn btn-primary" href="https://hynguyet.vercel.app/" target="_blank" rel="noopener">Visit the shop</a>
-          </div>
-        </div>
-      </div>
-      <picture>
-        <source media="(max-width: 960px)" srcset="i/hn/scene-mb.webp" width="1290" height="2010">
-        <img src="i/hn/scene-m.webp" srcset="i/hn/scene-m.webp 1920w, i/hn/scene.webp 2880w" sizes="max(100vw, 1067px)" alt="A gold dragon and phoenix holding a red wedding invitation in front of a full moon" loading="lazy" decoding="async" width="2880" height="1620">
-      </picture>
-    </div>
-    <div class="wrap">
-      <div class="hn-try">
-        <div class="hn-phone"><div class="hn-screen" id="hnScreen">
-          <video id="hnVid" muted playsinline loop preload="none" poster="i/hn/theu-son.webp" aria-label="Screen recording: a dragon and phoenix form around the couple, then the invitation scrolls open"><source src="vid/hn-open.mp4" type="video/mp4"></video>
-          <img id="hnImg" alt="" style="opacity:0">
-        </div></div>
-        <div class="hn-side">
-          <div class="hn-head">
-            <h3 class="serif">One tap, and the invitation comes alive.</h3>
-            <p class="hn-note">Every guest gets a link with their own name, the schedule, directions and an RSVP form.<span id="hnRec"> Recorded from the real invitation.</span></p>
-          </div>
-          <div class="hn-choose">
-            <ul class="hn-row" id="hnRow" aria-label="Invitation designs"></ul>
-            <div class="hn-now"><b class="serif" id="hnName" aria-live="polite"></b><a class="btn btn-ghost" id="hnOpen" href="https://hynguyet.vercel.app/" target="_blank" rel="noopener">Open this one live</a></div>
-          </div>
-        </div>
-      </div>
-      <ul class="hn-facts">
-        <li><b class="serif">85</b><span>designs live, in 14 collections</span></li>
-        <li><b class="serif">80</b><span>of them grown from one approved base</span></li>
-        <li><b class="serif">0.9 s</b><span>from tap to pre-rendered card, down from <i class="nowrap">3 s</i> on throttled 4G</span></li>
-        <li><b class="serif">29 → 2</b><span>long frames after opening, across nine covers in WebKit</span></li>
-      </ul>
-      <p class="tech">three.js · WebGL shaders · esbuild · Playwright on Chromium and WebKit · Vercel</p>
     </div>
   </section>
 
@@ -812,11 +812,11 @@ dialog form { display: flex; justify-content: center; margin-top: 12px; }
 (function () {
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var themes = [
+    ['fashion-light', 'Lụa Hạ', 'Fashion', 'Light', '#1f4d4a', '#ffffff', '600 1em "Cormorant Garamond"'],
     ['restaurant-light', 'Hiên Mộc', 'Restaurant', 'Light', '#8f2d1f', '#ffffff', '600 1em "Playfair Display"'],
     ['packaged-food-bold', 'Cay Xè', 'Specialty food', 'Bold', '#25100a', '#ffd23f', '900 1em Fraunces'],
     ['beauty-light', 'Sữa Gạo', 'Beauty', 'Light', '#a82c4c', '#ffffff', '300 1em Manrope'],
     ['retail-dark', 'Nhà Khuya', 'Homeware', 'Dark', '#ffd23f', '#0a1128', '800 1em "Archivo Condensed"'],
-    ['fashion-light', 'Lụa Hạ', 'Fashion', 'Light', '#1f4d4a', '#ffffff', '600 1em "Cormorant Garamond"'],
     ['health-dark', 'Vườn Thuốc', 'Pharmacy', 'Dark', '#4fe0a0', '#062015', '600 1em Lexend'],
     ['services-light', 'Xưởng Ba Người', 'Services', 'Light', '#5a1d66', '#ffffff', '800 1em "Wix Madefor Display"'],
     ['restaurant-bold', 'Bếp Mộc', 'Restaurant', 'Bold', '#e8603c', '#12100e', '400 1em Anton'],
